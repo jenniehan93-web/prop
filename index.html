@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Message For You ❤️</title>
+  <style>
+    /* ==================== FONTS & RESET ==================== */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ==================== GLOBAL STYLES ==================== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #667eea 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .container {
+      width: 100%;
+      max-width: 700px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ==================== CARD STYLES ==================== */
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 30px;
+      padding: 50px 40px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      animation: cardFadeIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==================== SCREEN MANAGEMENT ==================== */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ==================== TYPOGRAPHY ==================== */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8em;
+      color: #764ba2;
+      margin-bottom: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2em;
+      color: #764ba2;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.15em;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .subtitle {
+      font-size: 1em;
+      color: #888;
+      margin-top: -10px;
+      margin-bottom: 30px;
+    }
+
+    /* ==================== BUTTONS ==================== */
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 45px;
+      border-radius: 50px;
+      font-size: 1.15em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+      margin: 10px 5px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    button:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(118, 75, 162, 0.6); }
+    button:active { transform: translateY(-1px); }
+
+    .hint-btn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      padding: 12px 30px;
+      font-size: 1em;
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #a8a8a8 0%, #6c6c6c 100%);
+      padding: 12px 30px;
+      font-size: 1em;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+      font-size: 1.3em;
+      padding: 20px 60px;
+      margin: 15px 10px;
+    }
+
+    button:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; }
+
+    /* ==================== INPUT FIELDS ==================== */
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      max-width: 450px;
+      padding: 18px 25px;
+      border: 3px solid #e0e0e0;
+      border-radius: 20px;
+      font-size: 1.1em;
+      margin: 25px auto;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      display: block;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 15px rgba(118, 75, 162, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ==================== PROGRESS INDICATOR ==================== */
+    .progress {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 35px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-step {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      color: #888;
+      transition: all 0.4s ease;
+      font-size: 1.1em;
+    }
+
+    .progress-step.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      transform: scale(1.15);
+      box-shadow: 0 5px 15px rgba(118, 75, 162, 0.5);
+    }
+
+    .progress-step.completed {
+      background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+      color: white;
+    }
+
+    .progress-line {
+      width: 50px; height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+    }
+
+    .progress-line.completed {
+      background: linear-gradient(90deg, #4caf50 0%, #2e7d32 100%);
+    }
+
+    /* ==================== MESSAGE BOXES ==================== */
+    .message {
+      padding: 18px 25px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-size: 1em;
+      animation: messageSlideIn 0.4s ease;
+      font-weight: 500;
+    }
+
+    @keyframes messageSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .error { background: #ffebee; color: #c62828; border-left: 5px solid #c62828; }
+    .success { background: #e8f5e9; color: #2e7d32; border-left: 5px solid #2e7d32; }
+    .hint { background: #fff3e0; color: #e65100; border-left: 5px solid #e65100; text-align: left; }
+
+    /* ==================== CODE BLOCK ==================== */
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 25px;
+      border-radius: 15px;
+      font-family: 'Courier New', monospace;
+      font-size: 1em;
+      text-align: left;
+      margin: 25px 0;
+      overflow-x: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* ==================== WORD SCRAMBLE ==================== */
+    .scrambled-word {
+      font-size: 2.5em;
+      color: #764ba2;
+      letter-spacing: 8px;
+      margin: 30px 0;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ==================== MULTIPLE CHOICE ==================== */
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .choice {
+      background: #f5f5f5;
+      border: 3px solid #e0e0e0;
+      border-radius: 15px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 1.1em;
+      color: #555;
+    }
+
+    .choice:hover {
+      border-color: #764ba2;
+      background: #f9f9f9;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(118, 75, 162, 0.2);
+    }
+
+    .choice.selected {
+      border-color: #764ba2;
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    }
+
+    .choice.wrong { border-color: #f44336; background: #ffebee; animation: shake 0.5s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    /* ==================== LOVE MESSAGE ==================== */
+    .love-message {
+      text-align: left;
+      margin: 30px 0;
+      padding: 35px;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffe8f0 100%);
+      border-radius: 20px;
+      border-left: 5px solid #ff6b9d;
+      box-shadow: 0 5px 20px rgba(255, 107, 157, 0.2);
+    }
+
+    .love-message p {
+      font-size: 1.15em;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 25px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .love-message p:last-child { margin-bottom: 0; }
+
+    .valentine-question {
+      font-size: 2.5em;
+      color: #ff6b9d;
+      font-weight: 700;
+      margin: 30px 0;
+      font-family: 'Playfair Display', serif;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* ==================== FLOATING HEARTS ==================== */
+    .heart {
+      position: fixed;
+      font-size: 2em;
+      animation: floatHeart 4s ease-in-out infinite;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      25% { opacity: 1; }
+      75% { opacity: 1; }
+      100% { transform: translateY(-120vh) rotate(180deg); opacity: 0; }
+    }
+
+    /* ==================== CONFETTI ==================== */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #f44336;
+      animation: confettiFall 4s linear forwards;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @keyframes confettiFall {
+      to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ==================== HINT COUNTER ==================== */
+    .hint-counter {
+      font-size: 0.9em;
+      color: #888;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .card { padding: 35px 25px; }
+      h1 { font-size: 2.2em; }
+      h2 { font-size: 1.8em; }
+      button { padding: 14px 35px; font-size: 1em; }
+      .yes-btn { font-size: 1.1em; padding: 16px 40px; }
+      .choices { grid-template-columns: 1fr; }
+      .progress-step { width: 45px; height: 45px; font-size: 1em; }
+      .progress-line { width: 30px; }
+      .code-block { font-size: 0.9em; padding: 20px; }
+      .scrambled-word { font-size: 2em; letter-spacing: 5px; }
+      .valentine-question { font-size: 2em; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8em; }
+      h2 { font-size: 1.5em; }
+      .card { padding: 25px 20px; border-radius: 20px; }
+      .scrambled-word { font-size: 1.6em; letter-spacing: 3px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- ==================== LANDING SCREEN ==================== -->
+    <div class="screen active" id="landing">
+      <div class="card">
+        <h1>I made something just for you ❤️</h1>
+        <p class="subtitle">Solve these 3 puzzles to unlock the final message.</p>
+        <p style="font-size: 1em; color: #888; margin-top: 20px;">
+          Each puzzle will bring you closer to something special...
+        </p>
+        <button onclick="startJourney()" style="margin-top: 30px;">Start</button>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL 1: WORD SCRAMBLE ==================== -->
+    <div class="screen" id="level1">
+      <div class="card">
+        <div class="progress">
+          <div class="progress-step active">1</div>
+          <div class="progress-line"></div>
+          <div class="progress-step">2</div>
+          <div class="progress-line"></div>
+          <div class="progress-step">3</div>
+        </div>
+
+        <h2>Level 1: Word Scramble</h2>
+        <p id="level1-question" style="font-size: 1.1em; color: #555;"></p>
+
+        <div class="scrambled-word" id="scrambled-word"></div>
+
+        <input type="text" id="level1-answer" placeholder="Type the unscrambled word..." />
+
+        <div id="level1-message" class="level-message"></div>
+        <div class="hint-counter" id="level1-hint-counter"></div>
+
+        <button onclick="checkLevel1()">Submit Answer</button>
+        <button class="hint-btn" onclick="showHint(1)">💡 Hint</button>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL 2: TECHNICAL RIDDLE ==================== -->
+    <div class="screen" id="level2">
+      <div class="card">
+        <div class="progress">
+          <div class="progress-step completed">1</div>
+          <div class="progress-line completed"></div>
+          <div class="progress-step active">2</div>
+          <div class="progress-line"></div>
+          <div class="progress-step">3</div>
+        </div>
+
+        <h2>Level 2: The Code</h2>
+        <p id="level2-question"></p>
+
+        <div class="code-block" id="level2-code"></div>
+
+        <div id="level2-input-area"></div>
+
+        <div id="level2-message" class="level-message"></div>
+        <div class="hint-counter" id="level2-hint-counter"></div>
+
+        <button onclick="checkLevel2()">Submit Answer</button>
+        <button class="hint-btn" onclick="showHint(2)">💡 Hint</button>
+        <button class="back-btn" onclick="goBack(1)">← Back</button>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL 3: BIRTHDAY ==================== -->
+    <div class="screen" id="level3">
+      <div class="card">
+        <div class="progress">
+          <div class="progress-step completed">1</div>
+          <div class="progress-line completed"></div>
+          <div class="progress-step completed">2</div>
+          <div class="progress-line completed"></div>
+          <div class="progress-step active">3</div>
+        </div>
+
+        <h2>Level 3: The Special Date</h2>
+        <p id="level3-question"></p>
+        <p style="font-size: 0.95em; color: #888;">
+          (Accepted formats: DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD)
+        </p>
+
+        <input type="text" id="level3-answer" placeholder="DD/MM/YYYY" />
+
+        <div id="level3-message" class="level-message"></div>
+        <div class="hint-counter" id="level3-hint-counter"></div>
+
+        <button onclick="checkLevel3()">Submit Date</button>
+        <button class="hint-btn" onclick="showHint(3)">💡 Hint</button>
+        <button class="back-btn" onclick="goBack(2)">← Back</button>
+      </div>
+    </div>
+
+    <!-- ==================== FINAL REVEAL ==================== -->
+    <div class="screen" id="reveal">
+      <div class="card">
+        <h1>You did it! ❤️</h1>
+
+        <div class="valentine-question">💝 I love you 💝</div>
+
+        <div class="valentine-question" style="font-size: 2em;">
+          Will you be my Valentine?
+        </div>
+
+        <div style="margin: 40px 0;">
+          <button class="yes-btn" onclick="sayYes()">Yes! 💖</button>
+          <button class="yes-btn" onclick="sayYes()">Yes! 💕</button>
+        </div>
+
+        <button onclick="replay()" style="margin-top: 20px; font-size: 0.9em;">🔄 Replay</button>
+      </div>
+    </div>
+
+    <!-- ==================== FINAL LOVE MESSAGE ==================== -->
+    <!-- FIX: renamed id so it won't match [id$="-message"] selectors -->
+    <div class="screen" id="finalScreen">
+      <div class="card">
+        <h1 style="color: #ff6b9d;">💖 My Heart is Yours 💖</h1>
+
+        <div class="love-message">
+          <p>
+            I love you, baby—and I always will. I truly cherish every moment I spend with you,
+            and when I'm with you, I feel like the happiest person in the world. You make my
+            heart so full, and I promise I'll always be there for you, through everything.
+            And your eyes… I could get lost in them forever.
+          </p>
+
+          <p>
+            Being with you feels like home, like everything in the world suddenly makes sense.
+            Your smile brightens even my worst days, and your voice is my favorite sound.
+            I love the way you care, the way you laugh, the way you make even ordinary moments feel special.
+          </p>
+
+          <p>
+            Every memory we make becomes something I hold close to my heart, and I can't wait to create a lifetime more with you.
+          </p>
+
+          <p>
+            No matter where life takes us, I want to walk every step of the way with you, hand in hand, heart to heart.
+            Because with you, everything feels right. 💖
+          </p>
+        </div>
+
+        <div class="valentine-question" style="font-size: 1.8em; margin-top: 40px;">
+          Forever Yours 💕
+        </div>
+
+        <button onclick="replay()" style="margin-top: 30px;">🔄 Start Over</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CONFIGURATION SECTION ====================
+    // ✅ Updated Level 1 word to something less cringy
+    const CONFIG = {
+      level1: {
+        question: "Unscramble the letters to find the word:",
+        word: "SERENITY", // changed from FOREVER
+        hints: [
+          "It’s a calm, peaceful state of mind.",
+          "Starts with 'S' — think quiet, steady, unbothered."
+        ]
+      },
+
+      level2: {
+        question: "What number will this code print to the console?",
+        code: `let sum = 0;
+for (let i = 1; i <= 5; i++) {
+  if (i % 2 === 0) {
+    sum += i;
+  }
+}
+console.log(sum);`,
+        type: "numeric",
+        answer: 6,
+        hints: [
+          "The loop runs from 1 to 5. Which numbers are even?",
+          "Only even numbers (2 and 4) get added: 2 + 4 = ?"
+        ]
+      },
+
+      birthday: {
+        question: "What is her birthday?",
+        date: "29/08/2004",
+        hints: [
+          "Think about the end of summer...",
+          "It's in August, on the 29th day."
+        ]
+      }
+    };
+
+    // ==================== GAME STATE ====================
+    let gameState = {
+      currentLevel: 0,
+      hintsUsed: { level1: 0, level2: 0, level3: 0 }
+    };
+
+    // ==================== LOCAL STORAGE ====================
+    function saveProgress() {
+      localStorage.setItem('puzzleProgress', JSON.stringify(gameState));
+    }
+
+    function loadProgress() {
+      const saved = localStorage.getItem('puzzleProgress');
+      if (saved) {
+        gameState = JSON.parse(saved);
+        if (gameState.currentLevel > 0) {
+          if (gameState.currentLevel === 4) {
+            showScreen('reveal');
+          } else {
+            showScreen(`level${gameState.currentLevel}`);
+            if (gameState.currentLevel === 1) loadLevel1();
+            else if (gameState.currentLevel === 2) loadLevel2();
+            else if (gameState.currentLevel === 3) loadLevel3();
+          }
+        }
+      }
+    }
+
+    function clearProgress() {
+      localStorage.removeItem('puzzleProgress');
+      gameState = { currentLevel: 0, hintsUsed: { level1: 0, level2: 0, level3: 0 } };
+    }
+
+    // ==================== SCREEN MANAGEMENT ====================
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+
+      // ✅ FIX: Only clear the small message boxes, not screens like finalScreen
+      document.querySelectorAll('.level-message').forEach(msg => { msg.innerHTML = ''; });
+    }
+
+    // ==================== START JOURNEY ====================
+    function startJourney() {
+      gameState.currentLevel = 1;
+      saveProgress();
+      showScreen('level1');
+      loadLevel1();
+      startFloatingHearts();
+    }
+
+    // ==================== LEVEL 1: WORD SCRAMBLE ====================
+    function scrambleWord(word) {
+      const arr = word.split('');
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      const scrambled = arr.join('');
+      return scrambled === word ? scrambleWord(word) : scrambled;
+    }
+
+    function loadLevel1() {
+      document.getElementById('level1-question').textContent = CONFIG.level1.question;
+      document.getElementById('scrambled-word').textContent = scrambleWord(CONFIG.level1.word.toUpperCase());
+      updateHintCounter(1);
+    }
+
+    function checkLevel1() {
+      const input = document.getElementById('level1-answer').value.trim().toUpperCase();
+      const correct = CONFIG.level1.word.toUpperCase();
+      const messageDiv = document.getElementById('level1-message');
+
+      if (input === correct) {
+        messageDiv.innerHTML = '<div class="message success">✓ Correct! Moving to the next level...</div>';
+        setTimeout(() => {
+          gameState.currentLevel = 2;
+          saveProgress();
+          showScreen('level2');
+          loadLevel2();
+        }, 1500);
+      } else {
+        messageDiv.innerHTML = '<div class="message error">✗ Not quite right. Try again!</div>';
+      }
+    }
+
+    // ==================== LEVEL 2: TECHNICAL RIDDLE ====================
+    function loadLevel2() {
+      document.getElementById('level2-question').textContent = CONFIG.level2.question;
+
+      const codeBlock = document.getElementById('level2-code');
+      codeBlock.textContent = CONFIG.level2.code;
+
+      const inputArea = document.getElementById('level2-input-area');
+      if (CONFIG.level2.type === 'multiple') {
+        let choicesHTML = '<div class="choices">';
+        CONFIG.level2.choices.forEach((choice, index) => {
+          const letter = String.fromCharCode(65 + index);
+          choicesHTML += `<div class="choice" onclick="selectChoice('${choice}')" data-choice="${choice}">
+            ${letter}. ${choice}
+          </div>`;
+        });
+        choicesHTML += '</div>';
+        inputArea.innerHTML = choicesHTML;
+      } else {
+        inputArea.innerHTML = '<input type="number" id="level2-numeric" placeholder="Enter the number...">';
+      }
+
+      updateHintCounter(2);
+    }
+
+    let selectedChoice = null;
+
+    function selectChoice(choice) {
+      document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+      document.querySelector(`[data-choice="${choice}"]`).classList.add('selected');
+      selectedChoice = choice;
+    }
+
+    function checkLevel2() {
+      const messageDiv = document.getElementById('level2-message');
+      let userAnswer;
+
+      if (CONFIG.level2.type === 'multiple') {
+        userAnswer = selectedChoice;
+        if (!userAnswer) {
+          messageDiv.innerHTML = '<div class="message error">Please select an answer first!</div>';
+          return;
+        }
+      } else {
+        const input = document.getElementById('level2-numeric');
+        userAnswer = parseInt(input.value);
+        if (isNaN(userAnswer)) {
+          messageDiv.innerHTML = '<div class="message error">Please enter a valid number!</div>';
+          return;
+        }
+      }
+
+      const correct = CONFIG.level2.answer;
+
+      if (userAnswer == correct) {
+        messageDiv.innerHTML = '<div class="message success">✓ Excellent! You cracked the code! Moving on...</div>';
+        setTimeout(() => {
+          gameState.currentLevel = 3;
+          saveProgress();
+          showScreen('level3');
+          loadLevel3();
+        }, 1500);
+      } else {
+        messageDiv.innerHTML = '<div class="message error">✗ That\'s not correct. Check your logic and try again!</div>';
+
+        if (CONFIG.level2.type === 'multiple') {
+          document.querySelector(`[data-choice="${userAnswer}"]`).classList.add('wrong');
+          setTimeout(() => {
+            document.querySelectorAll('.choice').forEach(c => c.classList.remove('wrong', 'selected'));
+            selectedChoice = null;
+          }, 1000);
+        }
+      }
+    }
+
+    // ==================== LEVEL 3: BIRTHDAY ====================
+    function loadLevel3() {
+      document.getElementById('level3-question').textContent = CONFIG.birthday.question;
+      updateHintCounter(3);
+    }
+
+    function normalizeDate(dateStr) {
+      dateStr = dateStr.trim().replace(/[\s-]/g, '/');
+
+      let parts;
+      if (dateStr.includes('/')) parts = dateStr.split('/');
+      else return null;
+
+      if (parts.length !== 3) return null;
+
+      let day, month, year;
+
+      if (parts[0].length === 4) {
+        year = parts[0];
+        month = parts[1].padStart(2, '0');
+        day = parts[2].padStart(2, '0');
+      } else {
+        day = parts[0].padStart(2, '0');
+        month = parts[1].padStart(2, '0');
+        year = parts[2];
+      }
+
+      return `${day}/${month}/${year}`;
+    }
+
+    function checkLevel3() {
+      const input = document.getElementById('level3-answer').value;
+      const messageDiv = document.getElementById('level3-message');
+
+      const normalizedInput = normalizeDate(input);
+      const normalizedCorrect = normalizeDate(CONFIG.birthday.date);
+
+      if (!normalizedInput) {
+        messageDiv.innerHTML = '<div class="message error">Please enter a valid date format!</div>';
+        return;
+      }
+
+      if (normalizedInput === normalizedCorrect) {
+        messageDiv.innerHTML = '<div class="message success">✓ Perfect! That\'s the special date! Unlocking your message...</div>';
+        setTimeout(() => {
+          gameState.currentLevel = 4;
+          saveProgress();
+          showScreen('reveal');
+          createConfetti();
+        }, 2000);
+      } else {
+        messageDiv.innerHTML = '<div class="message error">✗ That\'s not the right date. Think carefully...</div>';
+      }
+    }
+
+    // ==================== HINTS SYSTEM ====================
+    function showHint(level) {
+      const levelKey = `level${level}`;
+      const currentHints = gameState.hintsUsed[levelKey];
+
+      let hints;
+      if (level === 1) hints = CONFIG.level1.hints;
+      else if (level === 2) hints = CONFIG.level2.hints;
+      else if (level === 3) hints = CONFIG.birthday.hints;
+
+      const messageDiv = document.getElementById(`${levelKey}-message`);
+
+      if (currentHints >= hints.length) {
+        messageDiv.innerHTML = '<div class="message hint">💡 No more hints available!</div>';
+        return;
+      }
+
+      const hint = hints[currentHints];
+      messageDiv.innerHTML = `<div class="message hint">💡 Hint ${currentHints + 1}: ${hint}</div>`;
+
+      gameState.hintsUsed[levelKey]++;
+      saveProgress();
+      updateHintCounter(level);
+    }
+
+    function updateHintCounter(level) {
+      const levelKey = `level${level}`;
+      const counter = document.getElementById(`${levelKey}-hint-counter`);
+      const used = gameState.hintsUsed[levelKey];
+
+      let total;
+      if (level === 1) total = CONFIG.level1.hints.length;
+      else if (level === 2) total = CONFIG.level2.hints.length;
+      else if (level === 3) total = CONFIG.birthday.hints.length;
+
+      counter.textContent = `Hints used: ${used}/${total}`;
+    }
+
+    // ==================== BACK BUTTON ====================
+    function goBack(toLevel) {
+      gameState.currentLevel = toLevel;
+      saveProgress();
+      showScreen(`level${toLevel}`);
+      if (toLevel === 1) loadLevel1();
+      else if (toLevel === 2) loadLevel2();
+      else if (toLevel === 3) loadLevel3();
+    }
+
+    // ==================== SAY YES ====================
+    function sayYes() {
+      // ✅ now points to finalScreen
+      showScreen('finalScreen');
+      createConfetti();
+
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.innerHTML = '💖';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+          heart.style.fontSize = (2 + Math.random()) + 'em';
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 4000);
+        }, i * 100);
+      }
+    }
+
+    // ==================== ANIMATIONS ====================
+    function startFloatingHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        heart.style.fontSize = (1.5 + Math.random()) + 'em';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+      }, 1200);
+    }
+
+    function createConfetti() {
+      const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5',
+        '#2196f3', '#00bcd4', '#009688', '#4caf50', '#8bc34a',
+        '#ffeb3b', '#ff9800', '#ff5722'
+      ];
+
+      for (let i = 0; i < 150; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.top = -20 + 'px';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          confetti.style.width = (5 + Math.random() * 10) + 'px';
+          confetti.style.height = (5 + Math.random() * 10) + 'px';
+          confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 25);
+      }
+    }
+
+    // ==================== REPLAY ====================
+    function replay() {
+      if (confirm('Are you sure you want to restart? This will clear all progress.')) {
+        clearProgress();
+        location.reload();
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    window.onload = function () {
+      loadProgress();
+      startFloatingHearts();
+    };
+  </script>
+</body>
+</html>
